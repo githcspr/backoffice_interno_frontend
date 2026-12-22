@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useInsuranceMasterApi } from "../../controller/features/insuranceMaster/useInsuranceMasterApi";
 import { useBillingCalculationApi } from "../../controller/features/billingCalculations/useBillingCalculationApi";
 import { showApiError } from "../../utils/showApiError";
@@ -28,7 +29,8 @@ export default function BillingCalculations() {
   const { getAllWithConfigs, loading: loadingConfigs } = useInsuranceMasterApi();
   const { preview, close, loading, error } = useBillingCalculationApi();
   const [configs, setConfigs] = useState([]);
-  const [insuranceCompanyId, setInsuranceCompanyId] = useState("");
+  const { state } = useLocation();
+  const [insuranceCompanyId, setInsuranceCompanyId] = useState(state?.insuranceCompanyId ?? "");
   const [cutDate, setCutDate] = useState("");
   const [insurerPayment, setInsurerPayment] = useState("");
   const [result, setResult] = useState(null);
@@ -73,7 +75,7 @@ export default function BillingCalculations() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold">Cálculos de facturación</h1>
+        <h1 className="page-heading">Cálculos de facturación</h1>
         <p className="text-sm text-gray-500">Previsualiza el corte antes de guardarlo.</p>
       </div>
 

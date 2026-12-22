@@ -100,7 +100,7 @@ const InsuranceMaster = () => {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Insurance Master</h1>
+      <h1 className="page-heading">Aseguradoras</h1>
 
       {loading && <p className="text-sm text-gray-500">Cargando...</p>}
       {error && <p className="text-sm text-red-600">{error.message}</p>}

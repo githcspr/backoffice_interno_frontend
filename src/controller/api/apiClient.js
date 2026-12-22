@@ -20,6 +20,9 @@ async function request(path, { method = "GET", token, body, headers } = {}) {
   const data = isJson ? await res.json().catch(() => null) : await res.text().catch(() => null);
 
   if (!res.ok) {
+    if (res.status === 401 && token) {
+      window.dispatchEvent(new CustomEvent("session-expired", { detail: token }));
+    }
     // Normalizá el error para que siempre sea fácil de manejar
     const message =
       (data && typeof data === "object" && (data.message || data.error)) ||

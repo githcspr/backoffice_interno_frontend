@@ -78,7 +78,7 @@ export default function ResultsMaster() {
     <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Results Master</h1>
+          <h1 className="page-heading">Resultados de laboratorio</h1>
           <p className="text-sm text-gray-500">
             {firstRecord.toLocaleString()}-{lastRecord.toLocaleString()} de{" "}
             {pageData.totalElements.toLocaleString()} registros
